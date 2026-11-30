@@ -285,3 +285,7 @@ wifi.aware.interface=wifi-aware0
 
 # Zygote
 zygote.critical_window.minute=10
+persist.camera.override_enable=true
+persist.camera.override_preview_hdr_support=false
+persist.vendor.camera.privapp.list=com.oplus.camera
+ro.com.google.lens.oem_camera_package=com.oplus.camera

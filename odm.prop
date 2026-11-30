@@ -21,3 +21,9 @@ ro.vendor.oplus.radio.sar_regionmark=FCC
 
 # SVN
 ro.build.version.svn=43
+oplus.software.camera.10bit=1
+ro.oplus.camera.defercap.all.quick.visible.support=1
+ro.oplus.camera.defercap.support=1
+ro.oplus.camera.facing.front.need.disable.nfc=1
+ro.oplus.camera.livephoto.support=1
+ro.oplus.system.camera.name=com.oplus.camera
