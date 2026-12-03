@@ -375,7 +375,7 @@ endif
 PRODUCT_PACKAGES += \
     android.hardware.sensors-service.multihal \
     sensors.dynamic_sensor_hal \
-    sensors.oplus \
+    sensors.udfps \
     sensors.fusionlight
 
 PRODUCT_COPY_FILES += \
