@@ -484,7 +484,8 @@ DEVICE_FRAMEWORK_MANIFEST_FILE += device/oneplus/sm8650-common/vintf/framework_m
 DEVICE_MANIFEST_FILE := \
     $(AUDIO_HAL_DIR)/configs/common/manifest_non_qmaa.xml \
     $(AUDIO_HAL_DIR)/configs/common/manifest_non_qmaa_extn.xml \
-    $(LOCAL_PATH)/vintf/manifest_pineapple.xml
+    $(LOCAL_PATH)/vintf/manifest_pineapple.xml \
+    vendor/oneplus/sm8650-common/proprietary/vendor/etc/vintf/manifest/vendor.dolby.media.c2-aidl-service.xml
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix.xml
 
 ifneq ($(TARGET_IS_TABLET),true)
@@ -521,3 +522,9 @@ PRODUCT_PACKAGES += \
 
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/oneplus/sm8650-common/sm8650-common-vendor.mk)
+
+# AIDL Dolby codec2 store: registers c2.dolby.store.so as
+# android.hardware.media.c2.IComponentStore/dolby, so the c2.dolby.* audio
+# codecs from media_codecs_dolby_audio.xml become visible to MediaCodecList.
+PRODUCT_PACKAGES += \
+    dolbycodec2-aidl

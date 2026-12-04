@@ -137,6 +137,10 @@ blob_fixups: blob_fixups_user_type = {
         )
         # Fix HDR decoder (secure)
         .regex_replace(
+            r'</MediaCodecs>',
+            r'    <Include href="media_codecs_dolby_audio.xml" />\n</MediaCodecs>'
+        )
+        .regex_replace(
             r'(<Limit name="performance-point-4096x2304" value="120" />\s*)</MediaCodec>\s*-->',
             r'\1    <Feature name="profile-and-level" value="256-8" />\n'
             r'            <Feature name="profile-and-level" value="256-256" />\n'
