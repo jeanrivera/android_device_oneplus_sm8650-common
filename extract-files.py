@@ -109,7 +109,40 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/etc/media_codecs_cliffs_v1.xml',
         'vendor/etc/media_codecs_pineapple.xml',
     ): blob_fixup()
-        .regex_replace('.*media_codecs_(google_audio|google_c2|google_telephony|google_video|vendor_audio).*\n', ''),
+        .regex_replace('.*media_codecs_(google_audio|google_c2|google_telephony|google_video).*\n', '')
+        .regex_replace('media_codecs_vendor_audio', 'media_codecs_dolby_vision')
+        # Fix HDR encoder
+        .regex_replace(
+            r'<!--\s*<MediaCodec name="c2\.qti\.dv\.encoder" type="video/dolby-vision">',
+            r'<MediaCodec name="c2.qti.dv.encoder" type="video/dolby-vision">'
+        )
+        .regex_replace(
+            r'(<Limit name="performance-point-7680x4320" value="30" />\s*)</MediaCodec>\s*-->',
+            r'\1    <Feature name="profile-and-level" value="256-8" />\n'
+            r'            <Feature name="profile-and-level" value="256-256" />\n'
+            r'            <Feature name="profile-and-level" value="256-1024" />\n'
+            r'        </MediaCodec>'
+        )
+        # Fix HDR decoder
+        .regex_replace(
+            r'<!--\s*<MediaCodec name="c2\.qti\.dv\.decoder" type="video/dolby-vision" >',
+            r'<MediaCodec name="c2.qti.dv.decoder" type="video/dolby-vision" >'
+        )
+        .regex_replace(
+            r'(<Limit name="performance-point-8192x4320" value="48" />\s*)</MediaCodec>',
+            r'\1    <Feature name="profile-and-level" value="256-8" />\n'
+            r'            <Feature name="profile-and-level" value="256-256" />\n'
+            r'            <Feature name="profile-and-level" value="256-1024" />\n'
+            r'        </MediaCodec>'
+        )
+        # Fix HDR decoder (secure)
+        .regex_replace(
+            r'(<Limit name="performance-point-4096x2304" value="120" />\s*)</MediaCodec>\s*-->',
+            r'\1    <Feature name="profile-and-level" value="256-8" />\n'
+            r'            <Feature name="profile-and-level" value="256-256" />\n'
+            r'            <Feature name="profile-and-level" value="256-1024" />\n'
+            r'        </MediaCodec>'
+        ),
     'vendor/etc/init/nicmd.rc': blob_fixup()
         .regex_replace(
             r'(service\s+vendor\.nicmd\s+/system/vendor/bin/nicmd\s*\n\s*class\s+main)',
