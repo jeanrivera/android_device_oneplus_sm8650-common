@@ -260,6 +260,11 @@ persist.vendor.radio.procedure_bytes=SKIP
 persist.vendor.radio.sib16_support=1
 ro.telephony.default_network=26,26
 
+# eSIM: the eUICC is present on every waffle SKU, but the feature level is
+# regional and comes from /odm/etc/22877/build.${ro.boot.hardware.revision}.prop
+# (NA and EU set ro.vendor.oplus.radio.esim.feature=2, IN/CN do not).
+ro.vendor.oplus.esim.support=1
+
 # RCS
 persist.vendor.rcs.singlereg.feature=1
 
