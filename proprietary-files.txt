@@ -931,4 +931,6 @@ odm/lib64/libipc-framework.so
 odm/lib64/libipcapis.so
 # duplicates a protobuf already installed into system; qccsyshal links the platform one
 # system/lib64/libprotobuf-cpp-full-6.33.5.so
-system/lib64/audioclient-types-aidl-cpp.so
+# platform AIDL module (frameworks/av) - a prebuilt would shadow it and break
+# the generated headers for aaudio/audioflinger
+# system/lib64/audioclient-types-aidl-cpp.so
