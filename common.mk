@@ -506,7 +506,7 @@ DEVICE_MANIFEST_FILE += \
     $(AUDIO_HAL_DIR)/configs/common/manifest_non_qmaa.xml \
     $(AUDIO_HAL_DIR)/configs/common/manifest_non_qmaa_extn.xml \
     $(COMMON_PATH)/vintf/manifest_pineapple.xml \
-    vendor/oneplus/sm8650-common/proprietary/vendor/etc/vintf/manifest/vendor.dolby.media.c2-aidl-service.xml
+    $(LOCAL_PATH)/vintf/vendor.dolby.media.c2-aidl-service.xml
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix.xml
 
 ifneq ($(TARGET_IS_TABLET),true)

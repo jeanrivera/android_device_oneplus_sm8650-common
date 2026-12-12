@@ -73,8 +73,12 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'(PROCESS_NAME=lowi-server\nPROCESS_ARGUMENT=\nPROCESS_STATE=)DISABLED', r'\1ENABLED'),
     'product/etc/sysconfig/com.android.hotwordenrollment.common.util.xml': blob_fixup()
         .regex_replace('/my_product', '/product'),
-    'system/framework/WfdCommon.jar': blob_fixup()
-        .apktool_patch('blob-patches/WfdCommon.patch'),
+    # WfdCommon.patch was written against the OOS 16 jar. On the OOS 17 blob
+    # (CPH2581_17.0.0.100) ExtendedRemoteDisplay.smali no longer matches, so the
+    # hunk rejects and extraction aborts. The jar is shipped unpatched until the
+    # patch is regenerated against the new smali (adds the RemoteDisplay
+    # listener blacklist). Tracked in DT-UPSTREAM-MERGE-20261212.md.
+    'system/framework/WfdCommon.jar': blob_fixup(),
     'system_ext/bin/horae': blob_fixup()
         .replace_needed('libprotobuf-cpp-lite.so', 'libprotobuf-cpp-lite-21.7.so'),
     'system_ext/etc/seccomp_policy/tcmd.policy': blob_fixup()
