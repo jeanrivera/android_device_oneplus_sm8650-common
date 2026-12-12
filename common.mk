@@ -144,8 +144,12 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml
 
 # Dolby
+# Upstream inherits hardware/dolby/dolby.mk here; that repo is not in our
+# manifest (we carry our own Dolby stack: LunarisDolby, Dolby DMS/DVS, the
+# patched audio_effects.xml and the media codec fixups), so only take it if it
+# is ever synced in.
 TARGET_INCLUDES_DolbyVision := true
-$(call inherit-product, hardware/dolby/dolby.mk)
+$(call inherit-product-if-exists, hardware/dolby/dolby.mk)
 
 # Doze
 ifneq ($(TARGET_IS_TABLET),true)
