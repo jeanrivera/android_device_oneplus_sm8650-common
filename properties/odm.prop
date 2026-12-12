@@ -12,6 +12,8 @@ persist.vendor.bluetooth.modem_nv_support=true
 ro.hardware.camera=oemlayer
 
 # Radio
+persist.vendor.oplus.rtsar.licenses=1
+persist.vendor.oplus.tddsawless.licenses=1
 persist.vendor.radio.force_on_dc=true
 persist.vendor.radio.mdccbsize=164
 persist.vendor.radio.virtualcomm=1
@@ -20,7 +22,10 @@ ro.vendor.oplus.radio.project=1
 ro.vendor.oplus.radio.sar_regionmark=FCC
 
 # SVN
-ro.build.version.svn=43
+ro.build.version.svn=58
+
+# Widevine
+vendor.wv.oemcrypto.debug.enable_prov40=true
 oplus.software.camera.10bit=1
 ro.oplus.camera.defercap.all.quick.visible.support=1
 ro.oplus.camera.defercap.support=1
