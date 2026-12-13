@@ -503,6 +503,12 @@ endif
 PRODUCT_COPY_FILES += \
     vendor/oneplus/sm8650-common/proprietary/system_ext/lib64/libSurfaceUtil_jni.so:$(TARGET_COPY_OUT_SYSTEM_EXT)/priv-app/ims/lib/arm64/libSurfaceUtil_jni.so
 
+# AIDL wrapper for Dolby's Codec2 store: registers it as
+# android.hardware.media.c2.IComponentStore/dolby so Android 17 picks up
+# the c2.dolby.* codecs (OOS 17 only ships the HIDL variant).
+PRODUCT_PACKAGES += \
+    dolbycodec2-aidl
+
 # VINTF
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     hardware/oplus/vintf/device_framework_matrix.xml \
@@ -511,7 +517,8 @@ DEVICE_FRAMEWORK_MANIFEST_FILE += device/oneplus/sm8650-common/vintf/framework_m
 DEVICE_MANIFEST_FILE += \
     $(AUDIO_HAL_DIR)/configs/common/manifest_non_qmaa.xml \
     $(AUDIO_HAL_DIR)/configs/common/manifest_non_qmaa_extn.xml \
-    $(COMMON_PATH)/vintf/manifest_pineapple.xml
+    $(COMMON_PATH)/vintf/manifest_pineapple.xml \
+    $(COMMON_PATH)/vintf/vendor.dolby.media.c2-aidl-service.xml
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix.xml
 
 ifneq ($(TARGET_IS_TABLET),true)
