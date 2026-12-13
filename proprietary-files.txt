@@ -941,3 +941,10 @@ odm/etc/vintf/manifest/vendor.dolby.media.c2@1.0-service.xml
 odm/etc/media_codecs_c2_dolby_audio.xml
 odm/lib64/libcodec2_soft_ac4dec_sp.so
 odm/lib64/libcodec2_soft_ddpdec_sp.so
+odm/lib64/libcodec2_soft_common.so
+odm/lib64/libsfplugin_ccodec_utils.so
+odm/lib64/libdeccfg_sp.so
+odm/lib64/libdmshal.so
+odm/lib64/vendor.dolby_sp.hardware.dmssp@2.0.so
+odm/lib64/vendor.dolby.dms-V1-ndk.so
+odm/lib64/libdapparamstorage_sp.so
