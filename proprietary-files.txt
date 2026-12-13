@@ -939,3 +939,5 @@ odm/lib64/libcodec2_store_dolby_sp.so
 odm/etc/init/vendor.dolby.media.c2@1.0-service.rc
 odm/etc/vintf/manifest/vendor.dolby.media.c2@1.0-service.xml
 odm/etc/media_codecs_c2_dolby_audio.xml
+odm/lib64/libcodec2_soft_ac4dec_sp.so
+odm/lib64/libcodec2_soft_ddpdec_sp.so
