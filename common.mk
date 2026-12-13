@@ -549,3 +549,8 @@ PRODUCT_PACKAGES += \
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/oneplus/sm8650-common/sm8650-common-vendor.mk)
 
+# AIDL Dolby codec2 store: registers c2.dolby.store.so as
+# android.hardware.media.c2.IComponentStore/dolby, so the c2.dolby.* audio
+# codecs from media_codecs_dolby_audio.xml become visible to MediaCodecList.
+PRODUCT_PACKAGES += \
+    dolbycodec2-aidl
