@@ -497,6 +497,12 @@ PRODUCT_COPY_FILES += \
     vendor/qcom/opensource/vibrator/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml
 endif
 
+# IMS video JNI: the ims app loads it from its own lib dir (OOS ships a
+# symlink there); ship a real copy since extract-utils would treat a .so
+# under priv-app as an APK prebuilt.
+PRODUCT_COPY_FILES += \
+    vendor/oneplus/sm8650-common/proprietary/system_ext/lib64/libSurfaceUtil_jni.so:$(TARGET_COPY_OUT_SYSTEM_EXT)/priv-app/ims/lib/arm64/libSurfaceUtil_jni.so
+
 # VINTF
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     hardware/oplus/vintf/device_framework_matrix.xml \
